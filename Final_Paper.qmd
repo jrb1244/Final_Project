@@ -1,0 +1,405 @@
+---
+title: "Final Project"
+author: Jocelyn Brierley
+format: pdf
+editor: visual
+execute:
+  echo: true
+  fig-width: 12
+  fig-height: 6
+bibliography: references.bib
+---
+
+## Abstract
+
+## Introduction
+
+Lakes are a very important part of our ecosystem and in order to keep the ecosystem healthy, lakes must also remain healthy and clean [@likens2010]. Ecosystems are the basis of nature, it is the units that make nature up [@likens2010]. Lakes only take up 0.76% of total water on this planet (Shiklomanov 1993). Even though they cover only a small percentage of water bodies found on earths surface, they provide a large array of important resources for both the ecosystem and humans, including: drinking water, food, recreation and transportation [@likens2010]. Due to the importance on human health, survival, and ecosystem reliabillity, protecting and maintaining the health of lakes are crucial. When looking at lake health, it is important to assess the number and species of zooplankton in it [@xu2001]. In response to chemical stress, which could be acidification, copper, pesticide contamination or more, macrozooplankton, such as large daphnia, will become extinct [@xu2001]. Daphnia are grazers who filter different microbes out of the water such as bacteria, different types of phytoplankton and even picocyanobacteria, making them the natural vacuums of a lake (Jürgens 1994). When the macrozooplankton become extinct, microzooplankton such as small rotifers and cladocerans become the dominant zooplankton found in lakes [@xu2001]. If the large Daphnia become extinct because of chemical pollution to the water, lakes will begin to look much more green and polluted.
+
+Eutrophication is a sign of unhealthy lakes. Eutrophication is a process that occurs in fresh water, by increasing the enrichment of nitrogen and phosphorus in that lake [@qin2006]. In many lakes the amount of phosphorus measured in the water is associated with phytoplankton biomass [@rusakov2022]. If phosphorus levels are high it can be assumed that phyoplankton biomass will be too [@rusakov2022]. Phytoplankton, also known as photosynthetic organisms, are colonial organisms that use photosynthesis to grow and have adapted over time to living suspended in the water columns [@naselli-flores2023]. They are engineers of water bodies as their daily activities help regulate and sustain life both in the ecosystem they are in and because of that, the entire world [@naselli-flores2023]. Phytoplankton are often associated with chlorophyll [@rusakov2022]. Chlorophyll is a green pigment that can be seen from cyanobacteria blooms, algae, and other plants [@chloroph2016]. It is a crucial pigment in the photosynthesis process, which allows plants to effectively consume the sunlight [@chloroph2016]. It can be assumed that with higher phytoplankton levels comes higher chlorophyll concentrations. Due to the pigment, chlorophyll, with larger increases in phytoplankton abundance comes large increases in chlorophyll which has been seen to inversely correlate with secchi disc readings, looking at water quality [@tilzer1988]. A secchi disc is a tool used out in the field that allows you to get a quantitative measure on water transparency [@hänninen2024]. In a lot of research, using a secchi disc goes hand-in-hand with biological limnology or marine studies which look at planktonic algae [@hänninen2024]. The amount of algal biomass found in freshwater lakes has an influence on depth readings taken from the secchi disc [@brezonik2019]. pH is another variable which can help to assess the health of a lake. The more acidic the lake is, the less likely phytoplankton and certain types of algae will be able to conduct photosynthesis, leading to a decrease in chlorophyll concentrations [@ma2022]. If chlorophyll concentrations decrease and phytoplankton biomass decreases, then water clarity should increase.
+
+There are 1,109 lakes in New Hampshire [@soranno2017]. Due to the sheer number of lakes in New Hampshire, 35 lakes were identified as lakes of interest for the Center of Freshwater Biology. Lake Winnipesaukee is one of those bodies of water and the focal interest of this study. Three questions were asked: Do chlorophyll levels cause there to be changes in secchi disc readings (water clarity)? Do pH fluctuations cause changes to chlorophyll concentration? How does pH and secchi disc correlate with each other? From these questions, three different hypotheses arose: When chlorophyll levels go down, secchi disc readings will increase, showing an inverse relationship, when pH increases to become more acidic, chlorophyll levels will decrease, showing an inverse relationship, when pH levels go up, secchi disc readings will go down, showing an inverse relationship.
+
+## Methods
+
+**Study Interest**
+
+In this experiment, using data from the Lakes Lays Monitoring Program and Center for Freshwater Biology, the focus of the study was looking at chlorophyll, phosphorus and water clarity, through the use of a secchi disc, on Lake Winnipesaukee across all 75 sites. This study took place over a fourteen year time span (1994-2018 and 2024). The data was altered and cleaned in order to get the most accurate measurement of total phosphorus, chlorophyll and secchi disc over a shorter time span than the raw data presented (1980-2024).
+
+**Data Cleaning and Processing**
+
+Since the original, raw data from the Lakes Lays Monitoring Program was very dense and expansive (1980-2025), only roughly 20 years of data was used (1994-2018 and 2024). The specific date range was filtered from the raw data using the package dplyr [@wickham2023]. Using that same package, the date format was mutated to spell out the month followed by the day and year. Dplyr was also used to select only specific columns for this study were selected. From there, rows that had the value "NA," were removed from the data set using tidyr [@wickham2024a]. The package lubridate was used to extract just the year from the date column to make a new column of just year [@spinu2024]. Another package used in this study was broom [@robinson2025]. This package was used to edit titles on a table to make it look cleaner when rendered. Knitr was another package used in a similar fahsion that made the tables look more professional when paper was completed [@xie2014]. Similar to knitr, the package kableExtra was used to make the tables neat and professional. Ggplot2 was a package used to make the figures seen in this paper [@wickham2016].To overlay the graphs on top of each other in Figure 4, the package patchwork was used [@pedersen2025].Statistical analysis was conducted using R and R studio [@rcoreteam2024].
+
+**Experimental Setup and Procedure**
+
+In the field, water clarity was measured using a secchi disc. It was attached to a tape measure and lowered into the water until it could be no longer seen. The measurement was then taken and this process was repeated again for more accuracy with the final number recorded being the average. Samples from different levels of the water column were taken using a Van Dorn and an integrated tube. These samples were brought back to the lab and run on a spectrometer, for chlorophyll and to test for pH, a pH probe was used, which was filled with a solution of potassium chloride.
+
+**Statistical Analysis**
+
+One statistical test was used in this experiment in order to quantify the results: a linear regression model. The linear regression model was used to test the relationship between water clarity, chlorophyll and years the study took place as well as the relationship between pH, chlorophyll and years the study took place. The dependent and continuous variables were water clarity and pH, while the independent variables were chlorophyll levels and years.
+
+```{r}
+#| echo: false
+#| warning: false
+
+library(dplyr)
+library(tidyverse)
+library(lubridate)
+
+#All the data is from 1980-2025 but I am only doing it on 1994-2024 to make it a little more shortened 
+
+winni_raw_data <- read.csv("~/Desktop/BIOL 806 R Lab/Winni-1980-2025.csv")
+
+#Cleaned up my data by selecting columns I wanted and grouping by date as well as getting rid of the NA's 
+cleaned_data <- winni_raw_data %>%  
+  select(Date, SD, Chlorophyll) %>% 
+  group_by(Date) 
+  
+cleaned_data <- cleaned_data %>% 
+  drop_na()
+
+#str(cleaned_data$Date)
+
+#Messing with the data to make a more readable date section 
+cleaned_data <- cleaned_data %>%
+  mutate(date = as.Date(Date, format = "%m/%d/%y"))
+
+ cleaned_data <- cleaned_data %>%
+  mutate(formatted_date = format(as.Date(Date, format = "%m/%d/%y"), "%B %d, %Y"))
+ 
+#Added a year column and filtered the dates so that it is between 1994-2024
+cleaned_data <- cleaned_data %>%
+  mutate(
+    Date = mdy(formatted_date),                  
+    Year = year(Date)) %>% 
+  filter(Year >= 1994 & Year <= 2024)
+ 
+#Got rid of one of the other dates, so instead of three date readings, there is only two 
+cleaned_data <- cleaned_data %>% 
+  select(formatted_date, SD, Chlorophyll, Year) %>% 
+  group_by(formatted_date)
+
+#Adding a dataset to look at how pH and chlorophyll correlate with each other and if there is then a correlation with sechhi disc readings as well 
+
+pH_cleaned_data <- winni_raw_data %>% 
+  select(Date, Chlorophyll, pH) %>% 
+  mutate(
+    Date = as.Date(Date, format = "%m/%d/%y"),            
+    formatted_date = format(Date, "%B %d, %Y"),           
+    Year = as.numeric(format(Date, "%Y"))                 
+  ) %>% 
+  group_by(Date) %>% 
+  drop_na()
+
+#Got rid of the extra date column 
+pH_cleaned_data <- pH_cleaned_data %>% 
+  select(Chlorophyll, pH, formatted_date, Year) %>% 
+  filter(Year >= 1994 & Year <= 2024) %>% 
+  group_by(formatted_date)
+
+#Made a dataset to look at secchi and pH and how they may compare
+secchi_pH_data <- winni_raw_data %>% 
+  select(Date, SD, pH) %>% 
+  mutate(
+    Date = as.Date(Date, format = "%m/%d/%y"),            
+    formatted_date = format(Date, "%B %d, %Y"),           
+    Year = as.numeric(format(Date, "%Y"))                 
+  ) %>% 
+  select(formatted_date, Year, SD, pH) %>% 
+  group_by(formatted_date) %>% 
+  drop_na()
+
+#n_distinct(winni_raw_data$Site)
+
+```
+
+## Results
+
+As time increased by each year, water clarity did significantly change (coefficient = -0.085 ± 0.032, *t =* -2.65, *p =* \<0.05)(Figure 1; Table 1). The highest average for water clarity was seen in 2003 (Figure 2). The effect that chlorophyll concentration had on water clarity was not significant across Lake Winnipesaukee (coefficient = -0.205 ± 0.325, *t =* -0.63, p = 0.528)(Figure 3; Table 1). As each year increased, there was a significant effect on chlorophyll levels (coefficient = 0.079 ± 0.025, *t =* 3.10, *p =*\<0.05)(Figure 1; Table 2). The heighest average chlorophyll concentration being seen in 2017 (Figure 2). Chlorophyll concentrations were affected significantly by pH levels, following a negative trend as pH increased (coefficient = -3.774 ± 1.018, *t =* -3.71, *p =* \<0.05)(Figure 4; Table 2). There was no significant correlation with water clarity and pH levels on Lake Winnipesaukee (coefficient = -1.494 ± 2.393, *t =* -0.624, *p =* 0.535)(Figure 5).
+
+```{r my_graph}
+#| echo: false
+#| warning: false
+#| fig-width: 12
+#| fig-height: 12
+#| fig-cap: The change in water clarity across the study years (1994-2018 and 2024)(first scatterplot; *p =* <0.05), the change in chlorophyll across years (middle scatterplot; *p =* <0.05), the change in pH across years (bottom scatterplot)
+
+library(ggplot2)
+library(patchwork)
+
+p1_2 <- ggplot(cleaned_data, aes(x = Year, y = SD)) +
+  geom_point(color = "cyan4") +
+  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  scale_x_continuous(
+    breaks = seq(1994, max(cleaned_data$Year), by = 2)
+  ) +
+  labs(
+    x = "Year",
+    y = "Secchi Depth (m)"
+  ) +
+    theme(plot.title = element_text(hjust = 0.5), axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+
+p2_2<- ggplot(cleaned_data, aes(x = Year, y = Chlorophyll)) +
+  geom_point(color = "cyan3") +
+  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  scale_x_continuous(
+    breaks = seq(1994, max(cleaned_data$Year), by = 2)
+  ) +
+  labs(
+    x = "Year",
+    y = "Chlorophyll (µg/L)"
+  ) +
+    theme(plot.title = element_text(hjust = 0.5), axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+
+p3_2 <- ggplot(pH_cleaned_data, aes(x = Year, y = pH)) +
+  geom_point(color = "cyan2") +
+  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  scale_x_continuous(
+    breaks = seq(1994, max(pH_cleaned_data$Year), by = 2)
+  ) +
+  labs(
+    x = "Year",
+    y = "pH Levels"
+  ) +
+    theme(plot.title = element_text(hjust = 0.5), axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+
+p1_2/p2_2/p3_2
+
+
+
+```
+
+```{r my_graph_2}
+#| echo: false
+#| warning: false
+#| fig-width: 12
+#| fig-height: 10
+#| fig-cap: Average water clarity across the study years (1994-2018 and 2024) on Lake Winnipesaukee (first barplot), average chlorophyll conentrations across the years on Lake Winnipesaukee (middle barplot), average pH levels on Lake Winnipesaukee across the years (last barplot)
+
+avg_secchi_year <- cleaned_data %>%
+  group_by(Year) %>%
+  summarise(mean_SD = mean(SD, na.rm = TRUE), mean_chlorophyll = mean(Chlorophyll, na.rm = TRUE))
+
+avg_pH_year <-pH_cleaned_data %>% 
+  group_by(Year) %>%
+  summarise(mean_chlorophyll = mean(Chlorophyll, na.rm = TRUE), mean_pH = mean(pH, na.rm = TRUE))
+
+
+library(patchwork)
+
+p1<- ggplot(avg_secchi_year, aes(x = factor(Year), y = mean_SD)) +
+  geom_bar(stat = "identity", fill = "cyan4") +
+  scale_y_continuous(
+  breaks = seq(0, ceiling(max(avg_secchi_year$mean_SD)), by = 1),
+  limits = c(0, ceiling(max(avg_secchi_year$mean_SD)))) +
+  labs(
+    x = "Year",
+    y = "Mean Secchi Disc (m)"
+  ) +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5),
+        axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+
+p2 <- ggplot(avg_secchi_year, aes(x = factor(Year), y = mean_chlorophyll)) +
+  geom_bar(stat = "identity", fill = "cyan3") +
+  scale_y_continuous(
+  breaks = seq(0, ceiling(max(avg_secchi_year$mean_SD)), by = 1),
+  limits = c(0, ceiling(max(avg_secchi_year$mean_SD)))) +
+  labs(
+    x = "Year",
+    y = "Mean Chlorophyll (µg/L)"
+  ) +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5), 
+        axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+
+p3<- ggplot(avg_pH_year, aes(x = factor(Year), y = mean_pH)) +
+  geom_bar(stat = "identity", fill = "cyan2") +
+  scale_y_continuous(
+  breaks = seq(0, ceiling(max(avg_secchi_year$mean_SD)), by = 1),
+  limits = c(0, ceiling(max(avg_secchi_year$mean_SD)))) +
+  labs(
+    x = "Year",
+    y = "Mean pH"
+  ) +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5),
+        axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+
+p1/p2/p3
+  
+```
+
+```{r}
+#| echo: false
+#| warning: false
+#| fig-cap: The impact chlorophyll has on water clarity using measurements from the secchi disc (*p =* 0.528)
+
+#Graph looking at the relationship between chlorophyll and water quality → The linear regression here can be used to answer the question: Do chlorophyll levels cause there to be changes in secchi disc readings (water clarity)? The linear regression tells us: Water clarity is changing across years, not just fluctuating randomly
+
+ggplot(cleaned_data, aes(x = Chlorophyll, y = SD)) +
+  geom_point(color = "aquamarine4") +
+  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  scale_x_continuous(breaks = seq(min(cleaned_data$Chlorophyll), 
+                                  max(cleaned_data$Chlorophyll), by = 1)) +
+  labs(
+    x = "Chlorophyll (µg/L)",
+    y = "Secchi Depth (m)", 
+  ) +
+    theme(
+    plot.title = element_text(hjust = 0.5))
+
+lm_SD_Chloro_Year <- lm(SD ~ Year + Chlorophyll, data = cleaned_data)
+#summary(lm_SD_Chloro_Year)
+
+```
+
+```{r}
+#| echo: false
+#| warning: false
+
+library(kableExtra)
+library(broom)
+
+tidy(lm_SD_Chloro_Year) %>% 
+  mutate(term = case_when(
+    term == "(Intercept)" ~ "Intercept",
+    term == "Year" ~ "Year",
+    term == "Chlorophyll" ~ "Chlorophyll",
+    TRUE ~ term
+  )) %>% 
+  rename(
+    "Coefficient" = estimate, 
+    "Standard Error" = std.error,
+    "t-value" = statistic, 
+    "p-value" = p.value
+  ) %>% 
+  mutate(
+    `Coefficient` = round(Coefficient, 3),
+    `Standard Error` = round(`Standard Error`, 3),
+    `t-value` = round(`t-value`, 2),
+    `p-value` = ifelse(`p-value` < 0.05, "<0.05", round(`p-value`, 3))
+  ) %>% 
+  kable(caption = "The relationship of water clarity between chlorophyll levels in Lake Winnipesaukee and years the study took place")
+
+```
+
+```{r}
+#| echo: false
+#| warning: false
+#| fig-cap: The impact pH has on chlorophyll concentrations on Lake Winnipesaukee across the study period (*p =* <0.05)
+
+#Graph looking at the relationship between chlorophyll and pH
+ggplot(pH_cleaned_data, aes(x = pH, y = Chlorophyll)) +
+  geom_point(color = "aquamarine4") +
+  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  scale_x_continuous(breaks = seq(min(pH_cleaned_data$pH), 
+                                  max(pH_cleaned_data$pH), by = 0.3)) +
+  labs(
+    x = "pH",
+    y = "Chlorophyll (µg/L)" 
+  ) +
+    theme(
+    plot.title = element_text(hjust = 0.5))
+
+lm_pH_Chloro_Year <- lm(Chlorophyll ~ Year + pH, data = pH_cleaned_data)
+#summary(lm_pH_Chloro_Year)
+
+
+```
+
+```{r}
+#| echo: false
+#| warning: false
+
+tidy(lm_pH_Chloro_Year) %>% 
+  mutate(term = case_when(
+    term == "(Intercept)" ~ "Intercept",
+    term == "Year" ~ "Year",
+    term == "Chlorophyll" ~ "Chlorophyll",
+    TRUE ~ term
+  )) %>% 
+  rename(
+    "Coefficient" = estimate, 
+    "Standard Error" = std.error,
+    "t-value" = statistic, 
+    "p-value" = p.value
+  ) %>% 
+  mutate(
+    `Coefficient` = round(Coefficient, 3),
+    `Standard Error` = round(`Standard Error`, 3),
+    `t-value` = round(`t-value`, 2),
+    `p-value` = ifelse(`p-value` < 0.05, "<0.05", round(`p-value`, 3))
+  ) %>% 
+  kable(caption = "The relationship of pH levels between chlorophyll levels measured in Lake Winnipesaukee and years the study took place")
+
+```
+
+```{r}
+#| echo: false
+#| warning: false
+#| fig-cap: The impact pH has on secchi disc measurements on Lake Winnipesaukee across the study period (*p =* 0.535)
+
+#Graph looking at the relationship between secchi disc and pH
+ggplot(secchi_pH_data, aes(x = pH, y = SD)) +
+  geom_point(color = "aquamarine4") +
+  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  scale_x_continuous(breaks = seq(min(secchi_pH_data$pH), 
+                                  max(secchi_pH_data$pH), by = 0.2)) +
+  labs(
+    x = "pH",
+    y = "Secchi Disc" 
+  ) +
+    theme(
+    plot.title = element_text(hjust = 0.5))
+
+lm_SD_pH_Year <- lm(SD ~ Year + pH, data = secchi_pH_data)
+#summary(lm_SD_pH_Year)
+
+#Since this isn't statistically significant, I am not going to include the table, but I will include the findings in the results section
+
+```
+
+```{r}
+lm_pH_Year <- lm(pH ~ Year, data = secchi_pH_data)
+#summary(lm_pH_Year)
+```
+
+```{r}
+#| echo: false
+#| warning: false
+
+tidy(lm_pH_Year) %>% 
+  mutate(term = case_when(
+    term == "(Intercept)" ~ "Intercept",
+    term == "Year" ~ "Year",
+    term == "Chlorophyll" ~ "Chlorophyll",
+    TRUE ~ term
+  )) %>% 
+  rename(
+    "Coefficient" = estimate, 
+    "Standard Error" = std.error,
+    "t-value" = statistic, 
+    "p-value" = p.value
+  ) %>% 
+  mutate(
+    `Coefficient` = round(Coefficient, 3),
+    `Standard Error` = round(`Standard Error`, 3),
+    `t-value` = round(`t-value`, 2),
+    `p-value` = ifelse(`p-value` < 0.05, "<0.05", round(`p-value`, 3))
+  ) %>% 
+  kable(caption = "The change in pH Across the Years (1998-2018, 2024)")
+
+```
+
+## Discussion
+
+Look at this paper (it does a similar correlation with phosphorus and chlorophyll on a lake): <https://www.nature.com/articles/s41598-022-16111-8> → From this paper: "While TP as a limiting nutrient is known to impact Chl concentrations, there are also other factors that could be affecting the oscillations of Chl, such as temperature, exposure to sunlight, and trophic interactions."
+
+<https://esajournals.onlinelibrary.wiley.com/doi/full/10.1002/eap.1871> → This would be a good paper to look at for comparison study
+
+## Bibliography
+
+Igor Shiklomanov's chapter "World fresh water resources" in Peter H. Gleick (editor), 1993, Water in Crisis: A Guide to the World's Fresh Water Resources. (Numbers are rounded).
+
+Jürgens, K. (1994). *Impact of Daphnia on planktonic microbial food webs— A review*. Research Gate. https://www.researchgate.net/profile/Klaus-Juergens/publication/312458747_Impact_of_Daphnia_on_planktonic_microbial_food_webs-a_review/links/5b62abb80f7e9bc79a751190/Impact-of-Daphnia-on-planktonic-microbial-food-webs-a-review.pdf
